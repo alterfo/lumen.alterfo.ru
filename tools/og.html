@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1200">
+  <title>Lumen — картинка для Open Graph</title>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    html,
+    body {
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #0c0907;
+    }
+
+    .og {
+      position: relative;
+      isolation: isolate;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      padding: 54px 64px 46px;
+      color: var(--text);
+      background:
+        radial-gradient(46% 75% at 89% 31%, rgba(255, 103, 46, 0.22), transparent 68%),
+        radial-gradient(44% 65% at 10% 100%, rgba(90, 142, 255, 0.12), transparent 70%),
+        #0c0907;
+    }
+
+    .og::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: 0.6;
+      background-image: linear-gradient(to right, rgba(243, 237, 227, 0.05) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%;
+    }
+
+    .og-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .og-header .brand img {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+    }
+
+    .og-header .brand-name {
+      font-size: 18px;
+    }
+
+    .og-header .brand-tagline {
+      font-size: 10px;
+    }
+
+    .og-url {
+      color: var(--muted);
+    }
+
+    .og-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 336px;
+      align-items: center;
+      gap: 56px;
+      height: 395px;
+      padding-top: 14px;
+    }
+
+    .og-kicker {
+      margin-bottom: 20px;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .og h1 {
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 25px;
+      font-family: var(--font-display);
+      font-size: 92px;
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+    }
+
+    .og h1 span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .og h1 .accent {
+      color: var(--accent);
+    }
+
+    .og-copy {
+      max-width: 620px;
+      margin: 0;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 22px;
+      line-height: 1.43;
+    }
+
+    .og-field {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      width: 336px;
+      height: 290px;
+      background:
+        radial-gradient(58% 60% at 52% 48%, rgba(255, 136, 88, 0.95), transparent 49%),
+        conic-gradient(from 20deg at 50% 48%, #2b8aa0, #502b72, #c04b86, #b27630, #367c88, #2e275f, #58a9c0, #af4937, #2b8aa0);
+      border: 1px solid rgba(243, 237, 227, 0.25);
+      border-radius: 20px;
+      box-shadow: 0 38px 90px -30px rgba(255, 100, 49, 0.45);
+    }
+
+    .og-field::before {
+      content: "";
+      position: absolute;
+      inset: 11%;
+      border-radius: 50%;
+      background: repeating-radial-gradient(circle at 50% 50%, transparent 0 10px, rgba(255, 235, 219, 0.5) 10px 13px, transparent 13px 28px);
+      filter: blur(1.5px);
+      transform: rotate(25deg) scale(1.12);
+      mix-blend-mode: screen;
+    }
+
+    .og-field::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(to bottom, rgba(255, 250, 240, 0.05) 0 1px, transparent 1px 4px),
+        radial-gradient(circle at 50% 50%, transparent 20%, rgba(5, 4, 3, 0.7) 85%);
+    }
+
+    .og-field-label {
+      position: absolute;
+      z-index: 2;
+      right: 15px;
+      bottom: 13px;
+      left: 15px;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(243, 237, 227, 0.78);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1;
+      letter-spacing: 0.09em;
+    }
+
+    .og-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(243, 237, 227, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <div class="og">
+    <div class="og-header">
+      <div class="brand">
+        <img src="/assets/img/lumen-mark.svg" width="48" height="48" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">LUMEN</span>
+          <span class="brand-tagline">autonomous light</span>
+        </span>
+      </div>
+      <span class="og-url">lumen.alterfo.ru</span>
+    </div>
+    <div class="og-main">
+      <div>
+        <p class="og-kicker">Автономный видеосинтезатор на ПЛИС</p>
+        <h1>
+          <span>Свет,</span>
+          <span>который</span>
+          <span class="accent">слышит.</span>
+        </h1>
+        <p class="og-copy">Слушает музыку. Сам ведёт сцену. Управляет HDMI и DMX без ноутбука и VJ.</p>
+      </div>
+      <div class="og-field" aria-hidden="true">
+        <span class="og-field-label"><span>FIELD MODEL</span><span>720p60</span></span>
+      </div>
+    </div>
+    <div class="og-footer">
+      <span>ПЛИС · HDMI 720p60 · DMX-512</span>
+      <span>6 сцен · прототип</span>
+    </div>
+  </div>
+</body>
+</html>

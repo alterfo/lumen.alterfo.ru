@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Техническая карта — Lumen</title>
+  <meta name="description" content="Целевой сценарий Lumen, технические параметры, границы MVP и проверенные результаты прототипа на ПЛИС.">
+  <link rel="canonical" href="https://lumen.alterfo.ru/spec/">
+  <meta name="theme-color" content="#0b0908">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Lumen">
+  <meta property="og:title" content="Техническая карта — Lumen">
+  <meta property="og:description" content="Целевой сценарий, параметры, границы MVP и проверенные числа прототипа на ПЛИС.">
+  <meta property="og:url" content="https://lumen.alterfo.ru/spec/">
+  <meta property="og:image" content="https://lumen.alterfo.ru/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body class="spec-body">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Lumen — на главную">
+        <img src="/assets/img/lumen-mark.svg" width="40" height="40" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">LUMEN</span>
+          <span class="brand-tagline">autonomous light</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Открыть меню</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav-link" href="/#how">Принцип</a>
+        <a class="nav-link" href="/#scenes">Сцены</a>
+        <a class="nav-link" href="/#status">Статус</a>
+        <a class="nav-cta" href="/spec/" aria-current="page">Спецификация <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="spec-hero" aria-labelledby="spec-title">
+      <div class="container spec-hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Спецификация / декабрь 2026</p>
+          <h1 id="spec-title">Lumen:<br>что внутри.</h1>
+          <p class="lead">Целевое устройство, границы MVP и проверенные факты. Коротко: автономная аудио-реактивная система света на ПЛИС, без VJ и без сети.</p>
+        </div>
+        <dl class="spec-meta">
+          <div>
+            <dt>Статус</dt>
+            <dd>инженерный прототип</dd>
+          </div>
+          <div>
+            <dt>Ядро</dt>
+            <dd>GW2AR-18C · Tang Nano 20K</dd>
+          </div>
+          <div>
+            <dt>Видео</dt>
+            <dd>HDMI 1.4 · 720p60</dd>
+          </div>
+          <div>
+            <dt>Свет</dt>
+            <dd>DMX-512 · RS-485</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="spec-section" id="scenario" aria-labelledby="scenario-title">
+      <div class="container">
+        <div class="spec-section-head reveal">
+          <p class="kicker">01 / Сценарий</p>
+          <div>
+            <h2 id="scenario-title">От линии до зала.</h2>
+            <p>Целевой главный сценарий продукта. В прототипе реализована только часть этой цепочки — см. раздел «Проверено».</p>
+          </div>
+        </div>
+        <div class="spec-cols">
+          <p class="kicker">Целевой поток</p>
+          <ol class="scenario-list reveal">
+            <li class="scenario-step">
+              <span class="scenario-number">01</span>
+              <div>
+                <h3>Включение</h3>
+                <p>Техник подаёт питание. На HDMI появляется логотип на 2 секунды, затем экран состояния.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">02</span>
+              <div>
+                <h3>Звук в ПЛИС</h3>
+                <p>Линейный сигнал с DJ-пульта оцифровывается. ПЛИС строит спектрограмму в реальном времени.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">03</span>
+              <div>
+                <h3>Анализ</h3>
+                <p>Эвристика оценивает ритм, плотность спектра и частотные ниши трека.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">04</span>
+              <div>
+                <h3>Автосцена</h3>
+                <p>Из 3–5 сцен выбирается одна. Переход плавный и не требует оператора.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">05</span>
+              <div>
+                <h3>Реакция</h3>
+                <p>Частота управляет цветом и яркостью, ADSR — скоростью появления контуров, ритм — движением геометрии.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">06</span>
+              <div>
+                <h3>MIDI</h3>
+                <p>Опционально: синтез 80-х смешивается со входом. Нота задаёт позицию луча, velocity — толщину линии.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">07</span>
+              <div>
+                <h3>Свет</h3>
+                <p>Lumen читает JSON-раскладку DMX-приборов и распределяет их по виртуальной сцене, зеркальной видео.</p>
+              </div>
+            </li>
+            <li class="scenario-step">
+              <span class="scenario-number">08</span>
+              <div>
+                <h3>Выход</h3>
+                <p>HDMI 720p60, аудио и DMX-512. Полная синхронизация без участия оператора.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" id="params" aria-labelledby="params-title">
+      <div class="container">
+        <div class="spec-section-head reveal">
+          <p class="kicker">02 / Параметры</p>
+          <div>
+            <h2 id="params-title">Техническая рамка.</h2>
+            <p>Требования из технического описания продукта. Это цель, а не список уже отгруженных функций.</p>
+          </div>
+        </div>
+        <div class="spec-cols">
+          <p class="kicker">Целевые значения</p>
+          <div class="reveal">
+            <table class="parameter-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Вычислитель</th>
+                  <td>ПЛИС. В прототипе — Tang Nano 20K на GW2AR-18C. Вся цепочка «АЦП → спектр → видео / DMX» в логике, без софтовых очередей.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Видео</th>
+                  <td>HDMI 1.4, 1280×720 при 60 Гц. В MVP только 720p: стабильность важнее разрешения.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Графика</th>
+                  <td>Чистая генерация: математические поля и L-системы. Опционально — обработка внешнего датчика или камеры через АЦП.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Звук</th>
+                  <td>Линейный АЦП/ЦАП. Фиксированные алгоритмы синтеза 80-х: SID, Prophet, Juno на уровне логических вентилей.</td>
+                </tr>
+                <tr>
+                  <th scope="row">MIDI</th>
+                  <td>USB host, Class Compliant. Одна модель клавиатуры через загруженный профиль. Только для живого выступления.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Свет</th>
+                  <td>DMX-512 поверх RS-485, 512 каналов. Внешняя JSON-схема с координатами приборов лежит в flash.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Память</th>
+                  <td>RAM: кольцевой аудиобуфер, осцилляторы и фильтры, кадровый буфер, JSON-парсер, 512 каналов. Flash: сцены, профили, MIDI-модель, ядро датчика.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Экраны</th>
+                  <td>Boot: логотип, 2 секунды. State: аудио, MIDI, DMX, текущий пресет. Service: скрытый вход по удержанию кнопки.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Роли</th>
+                  <td>Техник собирает установку. Музыкант опционален. VJ/оператор исключён. Физические ручки — на самом устройстве; MIDI-контроллер допустим.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Сеть</th>
+                  <td>Нет Wi-Fi, облака, веб-интерфейса, Art-Net и sACN. Только проводной DMX.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" id="mvp" aria-labelledby="mvp-title">
+      <div class="container">
+        <div class="spec-section-head reveal">
+          <p class="kicker">03 / Границы</p>
+          <div>
+            <h2 id="mvp-title">Что сознательно не делаем.</h2>
+            <p>Границы MVP защищают главное: автономное шоу, которое стабильно работает без оператора.</p>
+          </div>
+        </div>
+        <div class="spec-cols">
+          <p class="kicker">Вне MVP</p>
+          <ul class="boundaries reveal">
+            <li>Только 720p. Никаких 1080p и 4K до стабилизации.</li>
+            <li>Только 3–5 автоматических сцен. Ручного редактора эффектов нет.</li>
+            <li>MIDI-поддержка одной модели клавиатуры через профиль.</li>
+            <li>Нет записи и воспроизведения сетов.</li>
+            <li>Нет Wi-Fi, облака и веб-интерфейса.</li>
+            <li>Нет Art-Net и sACN. Только проводной DMX.</li>
+            <li>Нет отдельного VJ-пульта или ноутбука в контуре шоу.</li>
+            <li>Никакого ручного планировщика сцен: переходы идут по звуку.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="spec-section" id="verified" aria-labelledby="verified-title">
+      <div class="container">
+        <div class="spec-section-head reveal">
+          <p class="kicker">04 / Проверено</p>
+          <div>
+            <h2 id="verified-title">Что уже подтверждено.</h2>
+            <p>Измерения сделаны на текущем прототипе. Это не характеристика серийного изделия и не обещание сроков.</p>
+          </div>
+        </div>
+        <div class="spec-cols">
+          <p class="kicker">Прототип, декабрь 2026</p>
+          <div class="reveal">
+            <div class="verified-grid">
+              <div class="verified-card">
+                <strong>1280×720</strong>
+                <span>живой HDMI-выход<br>60 Гц</span>
+              </div>
+              <div class="verified-card">
+                <strong>6</strong>
+                <span>локальных сцен<br>в одном битстриме</span>
+              </div>
+              <div class="verified-card">
+                <strong>0</strong>
+                <span>нарушений setup/hold<br>на сборке «Водоворот»</span>
+              </div>
+              <div class="verified-card">
+                <strong>7 / 255</strong>
+                <span>худший шаг RGB-канала<br>между кадрами</span>
+              </div>
+            </div>
+            <ul class="verified-list">
+              <li>Сборка «Водоворот» проходит timing: Fmax пиксельного домена 95.336 МГц при ограничении 74.25, ядра — 42.887 при 37.125, serial — 952.331 при 371.25.</li>
+              <li>Векторы Cymatics и vortex совпали с RTL: хеши 459e781a для Cymatics frame 0 и 2083b123 / 3a15a9a3 для vortex frames 0 / 1.</li>
+              <li>Шесть сцен — «Шёлк», «Кварц», «Сахар», «Ртуть», «Зола», «Водоворот» — зафиксированы тестами и прошиваются в битстрим.</li>
+              <li>Кнопки S1 и S2: двухкаскадный синхронизатор и антидребезг 2^18 тактов, около 3.5 мс при 74.25 МГц. Одно нажатие — один шаг.</li>
+              <li>Камера передаёт контурную маску по UART-мосту; поверх изображения работает оверлей.</li>
+            </ul>
+            <p class="spec-caveat">Это прототип. Линейный аудиовход на плате, автоматический выбор сцен по звуку, MIDI-синтез и полный DMX-маршрут ещё не завершены.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container spec-next">
+      <p>Нужен контекст без чисел? На главной — короткая история Lumen, сцены и ответы на частые вопросы.</p>
+      <a class="btn" href="/">На главную <span aria-hidden="true">←</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <a class="brand brand-footer" href="/" aria-label="Lumen — на главную">
+        <img src="/assets/img/lumen-mark.svg" width="48" height="48" alt="">
+        <span class="brand-copy">
+          <span class="brand-name">LUMEN</span>
+          <span class="brand-tagline">autonomous light</span>
+        </span>
+      </a>
+      <p class="footer-line">Свет, который считает сам.</p>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="/spec/">Спецификация</a>
+        <a href="/#status">Статус</a>
+        <a href="https://alterfo.ru/about" target="_blank" rel="noopener noreferrer">Автор проекта</a>
+        <a href="https://github.com/alterfo/lumen.alterfo.ru" target="_blank" rel="noopener noreferrer">Исходники сайта</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Lumen · проект Олега Сидоркина</p>
+      <p>Без аналитики. Без внешних шрифтов. Без облака.</p>
+    </div>
+  </footer>
+</body>
+</html>
