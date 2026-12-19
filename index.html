@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumen — свет, который слышит музыку</title>
+  <title>Lumen — свет, который слышит музыку | видеосинтезатор на ПЛИС</title>
   <meta name="description" content="Lumen — автономная аудио-реактивная система света на ПЛИС. Рабочий прототип: HDMI 720p60, шесть визуальных сцен и управление без оператора.">
+  <meta name="author" content="Олег Сидоркин">
   <link rel="canonical" href="https://lumen.alterfo.ru/">
   <meta name="theme-color" content="#0b0908">
   <meta property="og:type" content="website">
@@ -28,6 +29,82 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/demo.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://lumen.alterfo.ru/#website",
+        "url": "https://lumen.alterfo.ru/",
+        "name": "Lumen",
+        "description": "Lumen — автономная аудио-реактивная система света на ПЛИС. Рабочий прототип: HDMI 720p60, шесть визуальных сцен и управление без оператора.",
+        "inLanguage": "ru-RU",
+        "author": {
+          "@id": "https://lumen.alterfo.ru/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://lumen.alterfo.ru/#author",
+        "name": "Олег Сидоркин",
+        "url": "https://alterfo.ru/about",
+        "sameAs": [
+          "https://t.me/jfyi_ps",
+          "https://github.com/alterfo"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://lumen.alterfo.ru/#faq",
+        "url": "https://lumen.alterfo.ru/#faq",
+        "inLanguage": "ru-RU",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Lumen уже можно купить?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Это рабочий инженерный прототип. Публичных продаж, цены и даты релиза пока нет."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему не обычный медиасервер?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Медиасервер зависит от ОС, плеера и оператора. Lumen считает звуковую реакцию в логике ПЛИС и не требует отдельного VJ. Цель — детерминированная задержка и автономная работа."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что нужно подключить?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В целевом сценарии — питание, линейный звук, HDMI-экран и DMX-приборы. MIDI-клавиатура опциональна и нужна только для живого выступления. В текущем прототипе звук пока приходит с хоста по UART."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли будет управлять им из браузера?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет, веб-интерфейса в MVP не будет. Также вне границ — Wi-Fi, облако, Art-Net и sACN. Управление живёт на физических ручках, кнопках и MIDI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Камера и датчик — это обязательно?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Основной сценарий — чистая генерация из звука. Обработка внешнего видеосигнала или камеры — дополнительная ветка через АЦП, а не фундамент продукта."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -49,6 +126,7 @@
         <a class="nav-link" href="/#how">Принцип</a>
         <a class="nav-link" href="/#scenes">Сцены</a>
         <a class="nav-link" href="/#status">Статус</a>
+        <a class="nav-link" href="/#contact">Связаться</a>
         <a class="nav-cta" href="/spec/">Спецификация <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -458,6 +536,20 @@
         </div>
       </div>
     </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-layout reveal">
+        <div class="contact-copy">
+          <p class="kicker">07 / Связаться</p>
+          <h2 id="contact-title">Показать прототип?</h2>
+          <p class="lead">Если нужен свет без оператора, напишите. Покажу, что Lumen умеет сейчас, и скажу, чего в нём ещё нет.</p>
+        </div>
+        <div class="contact-action">
+          <a class="btn" href="https://t.me/jfyi_ps" target="_blank" rel="noopener noreferrer">Написать в Telegram <span aria-hidden="true">↗</span></a>
+          <p class="contact-note">Олег Сидоркин · @jfyi_ps</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -473,6 +565,7 @@
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="/spec/">Спецификация</a>
         <a href="/#status">Статус</a>
+        <a href="/#contact">Связаться</a>
         <a href="https://alterfo.ru/about" target="_blank" rel="noopener noreferrer">Автор проекта</a>
         <a href="https://github.com/alterfo/lumen.alterfo.ru" target="_blank" rel="noopener noreferrer">Исходники сайта</a>
       </nav>

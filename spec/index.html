@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Техническая карта — Lumen</title>
+  <title>Техническая карта Lumen — видеосинтезатор на ПЛИС</title>
   <meta name="description" content="Целевой сценарий Lumen, технические параметры, границы MVP и проверенные результаты прототипа на ПЛИС.">
+  <meta name="author" content="Олег Сидоркин">
   <link rel="canonical" href="https://lumen.alterfo.ru/spec/">
   <meta name="theme-color" content="#0b0908">
   <meta property="og:type" content="article">
@@ -16,13 +17,65 @@
   <meta property="og:image" content="https://lumen.alterfo.ru/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lumen — свет, который слышит. Автономный видеосинтезатор на ПЛИС.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Техническая карта — Lumen">
+  <meta name="twitter:description" content="Целевой сценарий, параметры, границы MVP и проверенные числа прототипа на ПЛИС.">
+  <meta name="twitter:image" content="https://lumen.alterfo.ru/assets/img/og.png">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://lumen.alterfo.ru/spec/#article",
+        "headline": "Техническая карта — Lumen",
+        "description": "Целевой сценарий Lumen, технические параметры, границы MVP и проверенные результаты прототипа на ПЛИС.",
+        "url": "https://lumen.alterfo.ru/spec/",
+        "mainEntityOfPage": "https://lumen.alterfo.ru/spec/",
+        "inLanguage": "ru-RU",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": {
+          "@type": "Person",
+          "@id": "https://lumen.alterfo.ru/#author",
+          "name": "Олег Сидоркин",
+          "url": "https://alterfo.ru/about"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://lumen.alterfo.ru/#website",
+          "name": "Lumen",
+          "url": "https://lumen.alterfo.ru/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://lumen.alterfo.ru/spec/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Lumen",
+            "item": "https://lumen.alterfo.ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Техническая карта",
+            "item": "https://lumen.alterfo.ru/spec/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="spec-body">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -44,6 +97,7 @@
         <a class="nav-link" href="/#how">Принцип</a>
         <a class="nav-link" href="/#scenes">Сцены</a>
         <a class="nav-link" href="/#status">Статус</a>
+        <a class="nav-link" href="/#contact">Связаться</a>
         <a class="nav-cta" href="/spec/" aria-current="page">Спецификация <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
@@ -281,7 +335,7 @@
     </section>
 
     <div class="container spec-next">
-      <p>Нужен контекст без чисел? На главной — короткая история Lumen, сцены и ответы на частые вопросы.</p>
+      <p>Нужен контекст без чисел? На главной — короткая история Lumen, сцены и ответы на частые вопросы. Показать прототип можно в <a class="inline-link" href="https://t.me/jfyi_ps" target="_blank" rel="noopener noreferrer">Telegram</a>.</p>
       <a class="btn" href="/">На главную <span aria-hidden="true">←</span></a>
     </div>
   </main>
@@ -299,6 +353,7 @@
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="/spec/">Спецификация</a>
         <a href="/#status">Статус</a>
+        <a href="/#contact">Связаться</a>
         <a href="https://alterfo.ru/about" target="_blank" rel="noopener noreferrer">Автор проекта</a>
         <a href="https://github.com/alterfo/lumen.alterfo.ru" target="_blank" rel="noopener noreferrer">Исходники сайта</a>
       </nav>
