@@ -6,8 +6,11 @@
 
 - `index.html` — главная: принцип, сцены, роли, железо, статус, вопросы.
 - `spec/index.html` — техническая карта: целевой сценарий, параметры, границы MVP и проверенные числа.
+- `demo/index.html` — браузерная MIDI-демка: поле, восемь ручек и виртуальные клавиши.
 - `assets/css/site.css` — дизайн-система и адаптивная вёрстка.
+- `assets/css/midi-demo.css` — стили страницы MIDI-демо.
 - `assets/js/demo.js` — интерактивное поле на Canvas. Это модель, а не запись с устройства.
+- `assets/js/midi-demo.js` — Web MIDI, поле, лучи и браузерный синтезатор.
 - `assets/js/site.js` — меню, постепенное появление блоков.
 - `assets/fonts/` — Unbounded, Onest и JetBrains Mono с лицензиями OFL.
 - `tools/og.html` — исходник картинки для Open Graph.
