@@ -1,6 +1,6 @@
 # lumen.alterfo.ru
 
-Статический сайт проекта Lumen. Собирается GitHub Pages из ветки `main`, без генератора и без внешних запросов в браузере.
+Статический сайт проекта Lumen. Публикуется через GitHub Actions в GitHub Pages, без генератора и без внешних запросов в браузере.
 
 ## Структура
 
@@ -27,4 +27,8 @@ npx http-server . -p 4173
 
 ## Публикация
 
-Коммит в `main` запускает GitHub Pages. HTTPS и сертификат обслуживает GitHub Pages; DNS-запись `lumen` указывает на `alterfo.github.io`.
+Пуш в `main` запускает проверки HTML и ссылок в `.github/workflows/ci.yml`. После них GitHub Actions публикует сайт через GitHub Pages. Pull request проходит те же проверки без публикации. Правила валидатора лежат в `.htmlvalidate.json`.
+
+В артефакт публикации входят только файлы сайта. `README.md`, `tools/` и служебные файлы репозитория остаются в репозитории.
+
+HTTPS и сертификат обслуживает GitHub Pages; DNS-запись `lumen` указывает на `alterfo.github.io`.
