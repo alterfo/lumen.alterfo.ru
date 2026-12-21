@@ -1,97 +1,47 @@
 (() => {
   const canvas = document.getElementById("midi-canvas");
   if (!canvas) return;
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) return;
+  const rtlLooks = window.LumenRtlLooks;
+  if (!rtlLooks) return;
 
-  const width = 360;
-  const height = 270;
-  const buffer = document.createElement("canvas");
-  buffer.width = width;
-  buffer.height = height;
-  const bufferContext = buffer.getContext("2d", { willReadFrequently: true });
-  if (!bufferContext) return;
+  const width = 640;
+  const height = 480;
+  const image = context.createImageData(width, height);
+  const shown = context.createImageData(width, height);
 
-  const image = bufferContext.createImageData(width, height);
-  const pixels = image.data;
-  const radius = new Float32Array(width * height);
-  const angle = new Float32Array(width * height);
-  const xs = new Float32Array(width * height);
-  const ys = new Float32Array(width * height);
-  const dither = new Float32Array(width * height);
-
-  for (let row = 0; row < height; row += 1) {
-    for (let col = 0; col < width; col += 1) {
-      const i = row * width + col;
-      const x = ((col + 0.5) / width) * 2 - 1;
-      const y = (((row + 0.5) / height) * 2 - 1) * (height / width);
-      xs[i] = x;
-      ys[i] = y;
-      radius[i] = Math.hypot(x, y);
-      angle[i] = Math.atan2(y, x);
-      dither[i] = (((i * 2654435761) >>> 28) / 15 - 0.5) * 4;
-    }
-  }
-
-  const paletteStops = [
-    [0.0, 74, 134, 255],
-    [0.12, 105, 152, 255],
-    [0.2, 180, 146, 255],
-    [0.28, 255, 140, 255],
-    [0.39, 255, 74, 192],
-    [0.51, 255, 103, 44],
-    [0.64, 189, 133, 43],
-    [0.76, 117, 142, 47],
-    [0.86, 48, 138, 102],
-    [0.95, 30, 156, 191],
-    [1.0, 74, 134, 255],
-  ];
-  const lutSize = 1024;
-  const lut = new Uint8ClampedArray(lutSize * 3);
-
-  function paletteSample(t) {
-    let left = paletteStops[0];
-    let right = paletteStops[paletteStops.length - 1];
-    for (let i = 0; i < paletteStops.length - 1; i += 1) {
-      if (t >= paletteStops[i][0] && t <= paletteStops[i + 1][0]) {
-        left = paletteStops[i];
-        right = paletteStops[i + 1];
-        break;
-      }
-    }
-    const span = right[0] - left[0] || 1;
-    const k = (t - left[0]) / span;
-    return [
-      left[1] + (right[1] - left[1]) * k,
-      left[2] + (right[2] - left[2]) * k,
-      left[3] + (right[3] - left[3]) * k,
-    ];
-  }
-
-  for (let i = 0; i < lutSize; i += 1) {
-    const color = paletteSample(i / (lutSize - 1));
-    lut[i * 3] = color[0];
-    lut[i * 3 + 1] = color[1];
-    lut[i * 3 + 2] = color[2];
-  }
-
+  const lookButtons = Array.from(document.querySelectorAll(".demo-look[data-look]"));
+  const lookReadout = document.getElementById("demo-look-readout");
   const paramValues = new Float32Array(8);
   const activeBeams = new Map();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const bands = new Float32Array(8);
+  const bands = new Uint8Array(8).fill(128);
+  const bandState = new Float32Array(8).fill(128);
+  const bandDb = new Float32Array(8);
+  const BAND_EDGES = [50, 200, 400, 800, 1600, 3200, 6400, 12000, 20000];
+  const FEATURE_FLOOR = -80;
+  const FEATURE_TOP = -25;
+  const PRESENT_STEP = 6;
+  const LOOK_BEAM_HUE = [26, 304, 24, 214, 180, 30];
   const state = { motion: 0 };
   let visualLook = 0;
+  let shownReady = false;
   let running = false;
   let raf = 0;
   let lastFrame = 0;
+  let lastRenderedAt = 0;
   let inView = true;
+  let spectrum = null;
+  let bandBins = null;
 
-  function drawBeams(hueShift) {
+  function drawBeams() {
     if (!activeBeams.size) return;
     const cx = canvas.width * 0.5;
     const cy = canvas.height * 0.47;
     const reach = Math.hypot(cx, cy) * 1.15;
-    const hue = ((24 + hueShift * 360) % 360 + 360) % 360;
+    const hue =
+      ((LOOK_BEAM_HUE[visualLook] + (paramValues[4] - 0.5) * 90) % 360 + 360) % 360;
     context.save();
     context.globalCompositeOperation = "screen";
     for (const [note, beam] of activeBeams) {
@@ -124,112 +74,101 @@
     context.restore();
   }
 
-  function updateBands(time) {
-    let sum = 0;
-    for (let i = 0; i < 8; i += 1) {
-      const value = 0.5 + 0.5 * Math.sin(time * (0.38 + i * 0.035) + i * 1.16);
-      bands[i] = 0.2 + value * 0.68;
-      sum += bands[i];
+  function configureBandBins() {
+    if (!audio.context || !audio.analyser) return;
+    const binCount = audio.analyser.frequencyBinCount;
+    const nyquist = audio.context.sampleRate * 0.5;
+    bandBins = BAND_EDGES.slice(0, -1).map((low, index) => {
+      const high = BAND_EDGES[index + 1];
+      const start = Math.max(0, Math.floor((low / nyquist) * binCount));
+      const end = Math.min(binCount, Math.max(start + 1, Math.ceil((high / nyquist) * binCount)));
+      return [start, end];
+    });
+  }
+
+  function updateBandFeatures() {
+    const active = Boolean(audio.on && audio.analyser && spectrum && bandBins);
+    if (!active) {
+      for (let band = 0; band < 8; band += 1) {
+        bandState[band] += (128 - bandState[band]) * 0.12;
+        bands[band] = Math.round(bandState[band]);
+        bandDb[band] = -160;
+      }
+      return;
     }
-    return 0.52 + (sum / 8 - 0.5) * 0.4;
+    audio.analyser.getFloatFrequencyData(spectrum);
+    for (let band = 0; band < 8; band += 1) {
+      const [start, end] = bandBins[band];
+      let power = 0;
+      for (let bin = start; bin < end; bin += 1) {
+        const value = spectrum[bin];
+        if (value > -160) power += Math.pow(10, value * 0.1);
+      }
+      const mean = power / Math.max(1, end - start);
+      const db = mean > 0 ? 10 * Math.log10(mean) : -160;
+      bandDb[band] = db;
+      const target = Math.max(
+        0,
+        Math.min(255, Math.round(((db - FEATURE_FLOOR) / (FEATURE_TOP - FEATURE_FLOOR)) * 255))
+      );
+      const current = bandState[band];
+      bandState[band] = current + (target - current) * (target > current ? 0.6 : 0.12);
+      bands[band] = Math.max(0, Math.min(255, Math.round(bandState[band])));
+    }
   }
 
   function render(time) {
-    const energy = updateBands(time);
-    const phase = time * 0.65;
-    const localTime = time * 0.55;
-    const look = visualLook;
-    const brightness = paramValues[0];
-    const warp = 0.45 + paramValues[1] * 1.35 + 0.08 * Math.sin(look * 0.71);
-    const radialFrequency = 11 + paramValues[2] * 14;
-    const detailFrequency = 20 + paramValues[3] * 30;
-    const detailWeight = 0.08 + paramValues[3] * 0.13;
-    const hueShift = (paramValues[4] - 0.5) * 0.55 + (look - 8) * 0.012;
-    const gamma = 0.72 + (1 - paramValues[5]) * 1.2;
-    const b0 = bands[0];
-    const b1 = bands[1];
-    const b2 = bands[2];
-    const b3 = bands[3];
-    const b4 = bands[4];
-    const b5 = bands[5];
-    const b6 = bands[6];
-    let beamPower = 0;
-    for (const beam of activeBeams.values()) beamPower += beam.level * beam.velocity;
-    const gain = (0.1 + brightness * 0.74) * (1 + Math.min(0.45, beamPower * 0.22));
-
-    for (let i = 0; i < width * height; i += 1) {
-      const r = radius[i];
-      const a = angle[i];
-      const x = xs[i];
-      const y = ys[i];
-      const lobes = Math.sin(a * 3 + r * 4.3 + phase * 0.28 + b2 * 1.7);
-      const twist = a + r * (2.2 + warp * 1.3) + lobes * (0.42 + b3 * 0.35) + phase * 0.11;
-      const radial = Math.sin(
-        r * radialFrequency - localTime * 1.05 + lobes * 1.35 + b0 * 2.4
-      );
-      const fine = Math.sin(
-        r * detailFrequency + twist * 6 - localTime * 0.62 + b5 * 2.6 + x * 2.2
-      );
-      const wide = Math.sin(x * 3.2 + y * 5.6 + localTime * 0.34 + b1 * 1.8);
-      const field =
-        0.5 + 0.5 * (radial * 0.56 + lobes * 0.22 + fine * detailWeight + wide * 0.08);
-
-      let light = Math.max(0, Math.min(1, (field - 0.2) / 0.68));
-      light = light * light * (3 - 2 * light);
-      light = Math.pow(light, gamma);
-
-      const edge = Math.max(0, Math.min(1, (1.25 - r) / 0.83));
-      const center = Math.max(0, 1 - r * 0.7);
-      const beam = Math.sin(a * 2 - localTime * 0.22 + b4 * 2.1) * 0.5 + 0.5;
-      const alpha = Math.min(
-        1,
-        0.12 + light * (0.58 + beam * 0.22) * (0.42 + edge * 0.58) + center * 0.08
-      );
-
-      let hue =
-        (0.045 +
-          a / (Math.PI * 2) +
-          0.06 * Math.sin(a * 2 + phase * 0.15) +
-          r * 0.28 +
-          0.12 * lobes +
-          0.06 * Math.sin(localTime * 0.18 + b6 * 2) +
-          hueShift) %
-        1;
-      if (hue < 0) hue += 1;
-      const colorIndex = (Math.floor(hue * (lutSize - 1)) * 3) | 0;
-      const shade = Math.pow(alpha, 1.22) * gain * (0.92 + energy * 0.08);
-      const out = i * 4;
-      const grain = dither[i];
-      pixels[out] = lut[colorIndex] * shade + grain;
-      pixels[out + 1] = lut[colorIndex + 1] * shade + grain;
-      pixels[out + 2] = lut[colorIndex + 2] * shade + grain;
-      pixels[out + 3] = 255;
+    updateBandFeatures();
+    rtlLooks.renderFrame(image.data, width, height, visualLook, bands, Math.floor(time * 60));
+    context.putImageData(image, 0, 0);
+    drawBeams();
+    if (!running || reducedMotion) {
+      shownReady = false;
+      return;
     }
+    const target = context.getImageData(0, 0, width, height).data;
+    const current = shown.data;
+    if (!shownReady) {
+      current.set(target);
+      shownReady = true;
+      return;
+    }
+    for (let i = 0; i < target.length; i += 4) {
+      let delta = target[i] - current[i];
+      if (delta > PRESENT_STEP) delta = PRESENT_STEP;
+      else if (delta < -PRESENT_STEP) delta = -PRESENT_STEP;
+      current[i] += delta;
+      delta = target[i + 1] - current[i + 1];
+      if (delta > PRESENT_STEP) delta = PRESENT_STEP;
+      else if (delta < -PRESENT_STEP) delta = -PRESENT_STEP;
+      current[i + 1] += delta;
+      delta = target[i + 2] - current[i + 2];
+      if (delta > PRESENT_STEP) delta = PRESENT_STEP;
+      else if (delta < -PRESENT_STEP) delta = -PRESENT_STEP;
+      current[i + 2] += delta;
+    }
+    context.putImageData(shown, 0, 0);
+  }
 
-    bufferContext.putImageData(image, 0, 0);
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.imageSmoothingEnabled = true;
-    context.imageSmoothingQuality = "high";
-    context.drawImage(buffer, 0, 0, canvas.width, canvas.height);
+  function updateLookControls() {
+    for (const button of lookButtons) {
+      button.setAttribute("aria-pressed", String(Number(button.dataset.look) === visualLook));
+    }
+    if (lookReadout) {
+      lookReadout.textContent = rtlLooks.presets[visualLook].name + " · CPU";
+    }
+  }
 
-    const glow = context.createRadialGradient(
-      canvas.width * 0.5,
-      canvas.height * 0.47,
-      0,
-      canvas.width * 0.5,
-      canvas.height * 0.47,
-      canvas.width * 0.55
-    );
-    glow.addColorStop(0, "rgba(255, 175, 120, 0.14)");
-    glow.addColorStop(0.45, "rgba(255, 112, 67, 0.04)");
-    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    context.save();
-    context.globalCompositeOperation = "screen";
-    context.fillStyle = glow;
-    context.fillRect(0, 0, canvas.width, canvas.height);
-    context.restore();
+  function applyVisualLook(index) {
+    if (!rtlLooks.presets[index] || index === visualLook) return;
+    visualLook = index;
+    updateLookControls();
+    if (!running) render(state.motion);
+    announce("экран " + rtlLooks.presets[visualLook].name);
+  }
 
-    drawBeams(hueShift);
+  for (const button of lookButtons) {
+    button.addEventListener("click", () => applyVisualLook(Number(button.dataset.look)));
   }
 
   function updateBeams(delta) {
@@ -242,12 +181,18 @@
 
   function frame(now) {
     if (!running) return;
-    if (!lastFrame) lastFrame = now;
+    if (!lastFrame) {
+      lastFrame = now;
+      lastRenderedAt = now - 1000 / 60;
+    }
     const elapsed = Math.max(0, Math.min(0.05, (now - lastFrame) / 1000));
     lastFrame = now;
-    state.motion += elapsed * (0.35 + paramValues[6] * 1.8);
+    state.motion += elapsed;
     updateBeams(elapsed);
-    render(state.motion);
+    if (now - lastRenderedAt >= 1000 / 60) {
+      lastRenderedAt = now;
+      render(state.motion);
+    }
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -255,6 +200,7 @@
     if (running || reducedMotion) return;
     running = true;
     lastFrame = 0;
+    lastRenderedAt = 0;
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -786,8 +732,12 @@
     compressor.release.value = 0.22;
     const master = audioContext.createGain();
     master.gain.value = 0.5;
+    const analyser = audioContext.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0;
     master.connect(compressor);
-    compressor.connect(audioContext.destination);
+    compressor.connect(analyser);
+    analyser.connect(audioContext.destination);
     const delay = audioContext.createDelay(1.2);
     delay.delayTime.value = 0.34;
     const feedback = audioContext.createGain();
@@ -804,6 +754,9 @@
     audio.context = audioContext;
     audio.master = master;
     audio.delay = delay;
+    audio.analyser = analyser;
+    spectrum = new Float32Array(analyser.frequencyBinCount);
+    configureBandBins();
     for (const track of tracks) {
       audioTrackNodes(audioContext, track);
       applyTrackAudio(track);
@@ -815,6 +768,7 @@
     context: null,
     master: null,
     delay: null,
+    analyser: null,
     on: false,
   };
 
@@ -908,6 +862,7 @@
     syncParamUI();
     updateTrackControls();
     updateSceneControls();
+    updateLookControls();
     updateSequenceControls();
   }
 
@@ -1194,7 +1149,6 @@
       applyTrackAudio(track);
     }
     sceneIndex = index;
-    visualLook = Number(scene.look) || 0;
     updateAllControls();
     if (!wasOn) startClock();
     if (!running) render(state.motion);
@@ -1551,6 +1505,11 @@
         recAuto,
         audioOn: audio.on,
         contextState: audio.context ? audio.context.state : "none",
+        rtlLook: visualLook,
+        rtlLookName: rtlLooks.presets[visualLook].name,
+        features: Array.from(bands),
+        featureDb: Array.from(bandDb, (value) => Math.round(value * 10) / 10),
+        renderer: "cpu-canvas",
         step: clock.gstep,
         bar: clock.bar,
         voiceCount: tracks.reduce((sum, track) => sum + track.voices.size, 0),

@@ -30,6 +30,7 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/midi-demo-data.js" defer></script>
+  <script src="/assets/js/rtl-looks.js" defer></script>
   <script src="/assets/js/midi-demo.js" defer></script>
   <script type="application/ld+json">
   {
@@ -104,7 +105,7 @@
     <section class="demo-hero" aria-labelledby="demo-title">
       <div class="container demo-hero-grid">
         <div class="demo-hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Живое поле / Web MIDI</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Живой RTL-экран / Web MIDI</p>
           <h1 id="demo-title">Четыре<br><span class="accent">дорожки.</span></h1>
           <p class="lead">Подключи AKAI MPK mini по USB. Восемь ручек меняют выбранный голос, пэды ведут четыре дорожки, клавиши рисуют лучи.</p>
           <p class="demo-hero-note">Браузерная модель, не прошивка Lumen. Звук синтезирует браузер.</p>
@@ -142,23 +143,23 @@
             <p class="kicker">01 / Сцена</p>
             <h2 id="board-title">Четыре дорожки. Один пульт.</h2>
           </div>
-          <p class="demo-board-copy">Сцена даёт пресет, темп и мьюты. Пэды ведут дорожки как в live-студии. Ручки K1–K8 меняют звук и поле.</p>
+          <p class="demo-board-copy">Сцена даёт пресет, темп и мьюты. Пэды ведут дорожки как в live-студии. Шесть RTL-экранов считаются на CPU и слушают звук.</p>
         </div>
 
         <div class="demo-workbench">
           <section class="demo-screen" aria-labelledby="screen-title">
             <div class="demo-screen-head">
-              <h3 id="screen-title">Поле / MIDI</h3>
+              <h3 id="screen-title">RTL-экран / MIDI</h3>
               <span class="field-chip demo-chip" id="midi-chip" data-state="idle">MIDI · выкл</span>
             </div>
             <div class="field-stage demo-stage">
-              <canvas id="midi-canvas" width="720" height="540" role="img" aria-label="Световое поле Lumen, управляемое MIDI: цветные складки и лучи от нажатых нот.">
-                Световое поле Lumen. Браузерная модель; для запуска нужен JavaScript.
+              <canvas id="midi-canvas" width="640" height="480" role="img" aria-label="Шесть RTL-экранов Lumen, реагирующих на звук: шёлковые складки, контурные поля и водоворот.">
+                RTL-экран Lumen. Браузерная CPU-модель; для запуска нужен JavaScript.
               </canvas>
               <div class="demo-hud" aria-hidden="true">
                 <div class="demo-hud-top">
-                  <span>LUMEN / MIDI FIELD</span>
-                  <span>BROWSER MODEL</span>
+                  <span>LUMEN / RTL SCREEN</span>
+                  <span>RTL LOOKS / CPU</span>
                 </div>
                 <div class="demo-hud-bottom">
                   <span>NOTE <b id="note-readout">—</b></span>
@@ -172,9 +173,23 @@
               <button class="btn" id="midi-connect" type="button">Подключить MPK mini</button>
               <button class="btn btn-ghost demo-audio" id="audio-toggle" type="button" aria-pressed="false" aria-describedby="demo-audio-note">Включить звук</button>
             </div>
+            <div class="demo-looks" role="group" aria-labelledby="demo-looks-title">
+              <div class="demo-subhead">
+                <h3 id="demo-looks-title">RTL-экран</h3>
+                <span id="demo-look-readout">шёлк · CPU</span>
+              </div>
+              <div class="demo-look-list" role="group" aria-label="Шесть RTL-экранов">
+                <button class="demo-look" type="button" data-look="0" aria-pressed="true">шёлк</button>
+                <button class="demo-look" type="button" data-look="1" aria-pressed="false">кварц</button>
+                <button class="demo-look" type="button" data-look="2" aria-pressed="false">сахар</button>
+                <button class="demo-look" type="button" data-look="3" aria-pressed="false">ртуть</button>
+                <button class="demo-look" type="button" data-look="4" aria-pressed="false">зола</button>
+                <button class="demo-look" type="button" data-look="5" aria-pressed="false">водоворот</button>
+              </div>
+            </div>
             <p class="demo-status" id="midi-status" data-state="idle" role="status" aria-live="polite">Web MIDI ещё не включён. Нажми кнопку подключения — браузер спросит разрешение.</p>
             <p class="demo-audio-note" id="demo-audio-note">Звук включается только этой кнопкой. Синтезатор работает в браузере, а не на устройстве.</p>
-            <p class="demo-help">Нужен Chrome или Edge. Ручки K1–K8 принимают CC 1–8 и CC 70–77. Пэды — канал 10, ноты 36–43. Первое движение после паузы только запоминает положение ручки. Сцены переключаются кнопками, CC 16–23 и Program Change 0–7.</p>
+            <p class="demo-help">Нужен Chrome или Edge. Ручки K1–K8 принимают CC 1–8 и CC 70–77. Пэды — канал 10, ноты 36–43. Первое движение после паузы только запоминает положение ручки. Сцены переключаются кнопками, CC 16–23 и Program Change 0–7. RTL-экран выбирается шестью кнопками.</p>
           </section>
 
           <section class="demo-panel" aria-labelledby="panel-title">

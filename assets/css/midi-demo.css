@@ -318,6 +318,7 @@
 }
 
 .demo-scenes,
+.demo-looks,
 .demo-tracks-block {
   margin-top: var(--space-5);
 }
@@ -354,6 +355,7 @@
 }
 
 .demo-scene-list,
+.demo-look-list,
 .demo-track-list {
   display: grid;
   gap: var(--space-2);
@@ -364,11 +366,16 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.demo-look-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .demo-track-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .demo-scene,
+.demo-look,
 .demo-track,
 .demo-action {
   min-width: 0;
@@ -383,7 +390,8 @@
     border-color 0.15s ease;
 }
 
-.demo-scene {
+.demo-scene,
+.demo-look {
   padding: var(--space-2) var(--space-1);
   font-size: var(--text-2xs);
   line-height: 1.2;
@@ -391,13 +399,15 @@
 }
 
 .demo-scene:hover,
+.demo-look:hover,
 .demo-action:hover,
 .demo-track:hover {
   color: var(--text);
   border-color: var(--line-strong);
 }
 
-.demo-scene[aria-pressed="true"] {
+.demo-scene[aria-pressed="true"],
+.demo-look[aria-pressed="true"] {
   color: var(--bg);
   background: var(--accent);
   border-color: var(--accent);
@@ -562,6 +572,7 @@
 }
 
 .demo-scene:focus-visible,
+.demo-look:focus-visible,
 .demo-track:focus-visible,
 .demo-action:focus-visible,
 .demo-bpm-row input:focus-visible {
@@ -763,6 +774,10 @@
   .demo-scene-list,
   .demo-track-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .demo-look-list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   .demo-params {
