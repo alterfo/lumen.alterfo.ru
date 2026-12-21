@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lumen — MIDI-демо: покрути свет</title>
-  <meta name="description" content="Веб-демо Lumen: подключи AKAI MPK mini и управляй световым полем. Восемь ручек, клавиши, velocity и синтезатор в браузере.">
+  <title>Lumen — MIDI-демо: четыре дорожки</title>
+  <meta name="description" content="Веб-демо Lumen: подключи AKAI MPK mini. Восемь ручек, четыре дорожки, сцены, секвенсор и синтезатор в браузере.">
   <meta name="author" content="Олег Сидоркин">
   <link rel="canonical" href="https://lumen.alterfo.ru/demo/">
   <meta name="theme-color" content="#0b0908">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Lumen">
-  <meta property="og:title" content="Lumen — MIDI-демо: покрути свет">
-  <meta property="og:description" content="Подключи AKAI MPK mini и поиграй с полем Lumen в браузере. Восемь ручек, клавиши, velocity и синтезатор.">
+  <meta property="og:title" content="Lumen — MIDI-демо: четыре дорожки">
+  <meta property="og:description" content="Подключи AKAI MPK mini: восемь ручек, четыре дорожки, сцены и секвенсор. Звук и поле Lumen в браузере.">
   <meta property="og:url" content="https://lumen.alterfo.ru/demo/">
   <meta property="og:image" content="https://lumen.alterfo.ru/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Lumen — свет, который слышит. Автономный видеосинтезатор на ПЛИС.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lumen — MIDI-демо: покрути свет">
-  <meta name="twitter:description" content="Подключи AKAI MPK mini и поиграй с полем Lumen в браузере. Восемь ручек, клавиши, velocity и синтезатор.">
+  <meta name="twitter:title" content="Lumen — MIDI-демо: четыре дорожки">
+  <meta name="twitter:description" content="Подключи AKAI MPK mini: восемь ручек, четыре дорожки, сцены и секвенсор. Звук и поле Lumen в браузере.">
   <meta name="twitter:image" content="https://lumen.alterfo.ru/assets/img/og.png">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,14 +29,15 @@
   <link rel="stylesheet" href="/assets/css/midi-demo.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/midi-demo-data.js" defer></script>
   <script src="/assets/js/midi-demo.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": "https://lumen.alterfo.ru/demo/#page",
-    "name": "Lumen — MIDI-демо: покрути свет",
-    "description": "Веб-демо Lumen: подключи AKAI MPK mini и управляй световым полем. Восемь ручек, клавиши, velocity и синтезатор в браузере.",
+    "name": "Lumen — MIDI-демо: четыре дорожки",
+    "description": "Веб-демо Lumen: подключи AKAI MPK mini. Восемь ручек, четыре дорожки, сцены, секвенсор и синтезатор в браузере.",
     "url": "https://lumen.alterfo.ru/demo/",
     "inLanguage": "ru-RU",
     "dateModified": "2026-12-21",
@@ -104,8 +105,8 @@
       <div class="container demo-hero-grid">
         <div class="demo-hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Живое поле / Web MIDI</p>
-          <h1 id="demo-title">Покрути<br><span class="accent">свет.</span></h1>
-          <p class="lead">Подключи AKAI MPK mini по USB. Восемь ручек меняют поле, клавиши рисуют лучи, velocity — их толщину.</p>
+          <h1 id="demo-title">Четыре<br><span class="accent">дорожки.</span></h1>
+          <p class="lead">Подключи AKAI MPK mini по USB. Восемь ручек меняют выбранный голос, пэды ведут четыре дорожки, клавиши рисуют лучи.</p>
           <p class="demo-hero-note">Браузерная модель, не прошивка Lumen. Звук синтезирует браузер.</p>
         </div>
         <ol class="demo-steps" aria-label="Как запустить MIDI-демо">
@@ -127,7 +128,7 @@
             <span class="demo-step-index">03</span>
             <div>
               <p class="demo-step-title">Играй</p>
-              <p>Крути K1–K8 и жми клавиши. Без MPK работают ползунки и кнопки нот.</p>
+              <p>Крути K1–K8 и жми клавиши. Пэды 1–4 выбирают дорожки и мьюты, 5–8 ведут запись.</p>
             </div>
           </li>
         </ol>
@@ -138,10 +139,10 @@
       <div class="container">
         <div class="demo-board-head">
           <div>
-            <p class="kicker">01 / Поле</p>
-            <h2 id="board-title">Восемь ручек. Одно поле.</h2>
+            <p class="kicker">01 / Сцена</p>
+            <h2 id="board-title">Четыре дорожки. Один пульт.</h2>
           </div>
-          <p class="demo-board-copy">Ручка K1–K8 посылает CC 70–77. Каждая меняет свой параметр поля. Нота задаёт угол луча, velocity — толщину и яркость.</p>
+          <p class="demo-board-copy">Сцена даёт пресет, темп и мьюты. Пэды ведут дорожки как в live-студии. Ручки K1–K8 меняют звук и поле.</p>
         </div>
 
         <div class="demo-workbench">
@@ -163,6 +164,7 @@
                   <span>NOTE <b id="note-readout">—</b></span>
                   <span>VELOCITY <b id="velocity-readout">—</b></span>
                   <span>BEAMS <b id="beam-readout">0</b></span>
+                  <span>TRACK <b id="demo-track-readout">бас</b></span>
                 </div>
               </div>
             </div>
@@ -172,102 +174,158 @@
             </div>
             <p class="demo-status" id="midi-status" data-state="idle" role="status" aria-live="polite">Web MIDI ещё не включён. Нажми кнопку подключения — браузер спросит разрешение.</p>
             <p class="demo-audio-note" id="demo-audio-note">Звук включается только этой кнопкой. Синтезатор работает в браузере, а не на устройстве.</p>
-            <p class="demo-help">Нужен Chrome или Edge. Ручки K1–K8 в заводской программе MPK mini шлют CC 70–77. Если ручки не двигают ползунки, верни фабричную программу.</p>
+            <p class="demo-help">Нужен Chrome или Edge. Ручки K1–K8 принимают CC 1–8 и CC 70–77. Пэды — канал 10, ноты 36–43. Первое движение после паузы только запоминает положение ручки. Сцены переключаются кнопками, CC 16–23 и Program Change 0–7.</p>
           </section>
 
           <section class="demo-panel" aria-labelledby="panel-title">
             <div class="demo-panel-head">
-              <p class="kicker">02 / Ручки</p>
-              <h2 id="panel-title">Пульт</h2>
-              <p class="demo-panel-copy">K1–K8 → CC 70–77. Если MPK нет под рукой, тяни ползунки.</p>
+              <p class="kicker">02 / Пульт</p>
+              <h2 id="panel-title">Четыре голоса</h2>
+              <p class="demo-panel-copy">Драм, бас, лид и пэд помнят свои ручки. Без MPK работают кнопки и ползунки.</p>
+            </div>
+
+            <div class="demo-scenes" role="group" aria-labelledby="demo-scenes-title">
+              <div class="demo-subhead">
+                <h3 id="demo-scenes-title">Сцены</h3>
+                <span id="demo-scene-readout">вручную</span>
+              </div>
+              <div class="demo-scene-list" role="group" aria-label="Сцены">
+                <button class="demo-scene" type="button" data-scene="0" aria-pressed="false" title="песок · juno-pad · 96 BPM">песок</button>
+                <button class="demo-scene" type="button" data-scene="1" aria-pressed="false" title="мох · obx-pad · 100 BPM">мох</button>
+                <button class="demo-scene" type="button" data-scene="2" aria-pressed="false" title="дым · modern-drone · 88 BPM">дым</button>
+                <button class="demo-scene" type="button" data-scene="3" aria-pressed="false" title="нефрит · fp-strings · 104 BPM">нефрит</button>
+                <button class="demo-scene" type="button" data-scene="4" aria-pressed="false" title="пепел · jh-crushed · 112 BPM">пепел</button>
+                <button class="demo-scene" type="button" data-scene="5" aria-pressed="false" title="глина · rc-pad · 92 BPM">глина</button>
+                <button class="demo-scene" type="button" data-scene="6" aria-pressed="false" title="иней · modern-pad · 84 BPM">иней</button>
+                <button class="demo-scene" type="button" data-scene="7" aria-pressed="false" title="ртуть · modern-keys · 108 BPM">ртуть</button>
+              </div>
+            </div>
+
+            <div class="demo-tracks-block" role="group" aria-labelledby="demo-tracks-title">
+              <div class="demo-subhead">
+                <h3 id="demo-tracks-title">Дорожки</h3>
+                <span id="demo-seq-status">секвенсор ждёт</span>
+              </div>
+              <div class="demo-track-list" role="group" aria-label="Четыре дорожки">
+                <button class="demo-track" type="button" data-track="0" aria-pressed="false">
+                  <span class="demo-track-name">драм</span>
+                  <span class="demo-track-meta"><span data-track-notes>0</span> нот · <span data-track-len>16</span> шагов</span>
+                </button>
+                <button class="demo-track" type="button" data-track="1" aria-pressed="false">
+                  <span class="demo-track-name">бас</span>
+                  <span class="demo-track-meta"><span data-track-notes>0</span> нот · <span data-track-len>12</span> шагов</span>
+                </button>
+                <button class="demo-track" type="button" data-track="2" aria-pressed="false">
+                  <span class="demo-track-name">лид</span>
+                  <span class="demo-track-meta"><span data-track-notes>0</span> нот · <span data-track-len>5</span> шагов</span>
+                </button>
+                <button class="demo-track" type="button" data-track="3" aria-pressed="false">
+                  <span class="demo-track-name">пэд</span>
+                  <span class="demo-track-meta"><span data-track-notes>0</span> нот · <span data-track-len>16</span> шагов</span>
+                </button>
+              </div>
+              <div class="demo-step-strip" id="demo-steps" aria-hidden="true"></div>
+              <div class="demo-transport" role="group" aria-label="Секвенсор">
+                <button class="demo-action" id="demo-record" type="button" aria-pressed="false">Запись</button>
+                <button class="demo-action" id="demo-clear" type="button">Очистить</button>
+                <button class="demo-action" id="demo-play" type="button" aria-pressed="false">Старт</button>
+                <button class="demo-action" id="demo-next-preset" type="button">Пресет →</button>
+              </div>
+              <div class="demo-bpm-row">
+                <label for="demo-bpm">BPM</label>
+                <input id="demo-bpm" type="number" min="20" max="400" step="1" value="88">
+                <span class="demo-preset-readout" id="demo-preset-readout">—</span>
+              </div>
+              <p class="demo-controls-note">Пэды 1–4: дорожка и мьют. 5 запись, 6 очистка, 7 старт, 8 пресет. Двойное касание 1–4 меняет длину. Удерживай пэд 1–4 и крути K1.</p>
+              <p class="demo-message" id="demo-message" aria-live="polite"></p>
             </div>
 
             <div class="demo-params" id="demo-params">
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-70">
-                  <span class="demo-param-name">Свет</span>
-                  <span class="demo-param-meta">K1 · CC 70</span>
+                  <span class="demo-param-name">Срез</span>
+                  <span class="demo-param-meta">K1 · CC 1/70</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-70" data-cc="70" type="range" min="0" max="127" step="1" value="106">
-                  <output id="cc-70-out" for="cc-70">106</output>
+                  <input id="cc-70" data-cc="70" data-perf="0" type="range" min="0" max="127" step="1" value="64">
+                  <output id="cc-70-out" for="cc-70">64</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-71">
-                  <span class="demo-param-name">Вихрь</span>
-                  <span class="demo-param-meta">K2 · CC 71</span>
+                  <span class="demo-param-name">Характер</span>
+                  <span class="demo-param-meta">K2 · CC 2/71</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-71" data-cc="71" type="range" min="0" max="127" step="1" value="68">
-                  <output id="cc-71-out" for="cc-71">68</output>
+                  <input id="cc-71" data-cc="71" data-perf="1" type="range" min="0" max="127" step="1" value="95">
+                  <output id="cc-71-out" for="cc-71">95</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-72">
-                  <span class="demo-param-name">Волна</span>
-                  <span class="demo-param-meta">K3 · CC 72</span>
+                  <span class="demo-param-name">Органика</span>
+                  <span class="demo-param-meta">K3 · CC 3/72</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-72" data-cc="72" type="range" min="0" max="127" step="1" value="72">
-                  <output id="cc-72-out" for="cc-72">72</output>
+                  <input id="cc-72" data-cc="72" data-perf="2" type="range" min="0" max="127" step="1" value="64">
+                  <output id="cc-72-out" for="cc-72">64</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-73">
-                  <span class="demo-param-name">Деталь</span>
-                  <span class="demo-param-meta">K4 · CC 73</span>
+                  <span class="demo-param-name">Тело</span>
+                  <span class="demo-param-meta">K4 · CC 4/73</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-73" data-cc="73" type="range" min="0" max="127" step="1" value="46">
-                  <output id="cc-73-out" for="cc-73">46</output>
+                  <input id="cc-73" data-cc="73" data-perf="3" type="range" min="0" max="127" step="1" value="108">
+                  <output id="cc-73-out" for="cc-73">108</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-74">
-                  <span class="demo-param-name">Цвет</span>
-                  <span class="demo-param-meta">K5 · CC 74</span>
+                  <span class="demo-param-name">Удар</span>
+                  <span class="demo-param-meta">K5 · CC 5/74</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-74" data-cc="74" type="range" min="0" max="127" step="1" value="64">
-                  <output id="cc-74-out" for="cc-74">64</output>
+                  <input id="cc-74" data-cc="74" data-perf="4" type="range" min="0" max="127" step="1" value="89">
+                  <output id="cc-74-out" for="cc-74">89</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-75">
-                  <span class="demo-param-name">Контраст</span>
-                  <span class="demo-param-meta">K6 · CC 75</span>
+                  <span class="demo-param-name">Хвост</span>
+                  <span class="demo-param-meta">K6 · CC 6/75</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-75" data-cc="75" type="range" min="0" max="127" step="1" value="64">
-                  <output id="cc-75-out" for="cc-75">64</output>
+                  <input id="cc-75" data-cc="75" data-perf="5" type="range" min="0" max="127" step="1" value="51">
+                  <output id="cc-75-out" for="cc-75">51</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-76">
-                  <span class="demo-param-name">Скорость</span>
-                  <span class="demo-param-meta">K7 · CC 76</span>
+                  <span class="demo-param-name">Пульс</span>
+                  <span class="demo-param-meta">K7 · CC 7/76</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-76" data-cc="76" type="range" min="0" max="127" step="1" value="74">
-                  <output id="cc-76-out" for="cc-76">74</output>
+                  <input id="cc-76" data-cc="76" data-perf="6" type="range" min="0" max="127" step="1" value="64">
+                  <output id="cc-76-out" for="cc-76">64</output>
                 </div>
               </div>
               <div class="demo-param">
                 <label class="demo-param-label" for="cc-77">
-                  <span class="demo-param-name">Фокус</span>
-                  <span class="demo-param-meta">K8 · CC 77</span>
+                  <span class="demo-param-name">Кран</span>
+                  <span class="demo-param-meta">K8 · CC 8/77</span>
                 </label>
                 <div class="demo-param-row">
-                  <input id="cc-77" data-cc="77" type="range" min="0" max="127" step="1" value="50">
-                  <output id="cc-77-out" for="cc-77">50</output>
+                  <input id="cc-77" data-cc="77" data-perf="7" type="range" min="0" max="127" step="1" value="0">
+                  <output id="cc-77-out" for="cc-77">0</output>
                 </div>
               </div>
             </div>
 
             <div class="demo-keys-block">
               <h3>Без клавиатуры</h3>
-              <p>Нажми и держи — нота зажжёт луч. Толщина зависит от velocity: у кнопок это 90.</p>
+              <p>Нажми и держи: нота играет выбранную дорожку и зажигает луч. Толщина зависит от velocity, у кнопок это 90.</p>
               <div class="demo-keys" role="group" aria-label="Виртуальные ноты">
                 <button class="note-key" type="button" data-note="48" aria-label="C3">C3</button>
                 <button class="note-key" type="button" data-note="50" aria-label="D3">D3</button>
@@ -282,7 +340,7 @@
           </section>
         </div>
 
-        <p class="demo-disclaimer">Это веб-демо для браузера. Оно не входит в MVP и не управляет прототипом Lumen. <a class="inline-link" href="/spec/">Границы MVP — в спецификации</a>.</p>
+        <p class="demo-disclaimer">Это веб-демо для браузера; оно не входит в MVP и не управляет прототипом Lumen. Раскладка пэдов, сцены и пресеты повторяют live-студию, звук синтезирует браузер. <a class="inline-link" href="/spec/">Границы MVP — в спецификации</a>.</p>
       </div>
     </section>
   </main>
