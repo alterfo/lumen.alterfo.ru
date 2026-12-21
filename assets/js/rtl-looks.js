@@ -3,10 +3,16 @@
   const SOURCE_HEIGHT = 480;
   const SINE_SIZE = 1024;
   const PHASE_SIZE = 65536;
-  const SINE = new Int16Array(SINE_SIZE);
+  const SINE = new Int16Array(SINE_SIZE + 1);
   const COLOR_R = new Uint16Array(PHASE_SIZE);
   const COLOR_G = new Uint16Array(PHASE_SIZE);
   const COLOR_B = new Uint16Array(PHASE_SIZE);
+  const POLAR_COLOR_R = new Uint16Array(PHASE_SIZE);
+  const POLAR_COLOR_G = new Uint16Array(PHASE_SIZE);
+  const POLAR_COLOR_B = new Uint16Array(PHASE_SIZE);
+  const POLAR_ANGLE = new Uint16Array(SOURCE_WIDTH * SOURCE_HEIGHT);
+  const POLAR_RADIUS = new Uint16Array(SOURCE_WIDTH * SOURCE_HEIGHT);
+  const CORDIC_ANGLE = [8192, 4836, 2555, 1297, 651, 326, 163, 81, 41, 20, 10, 5, 3, 1];
   const QX = new Int32Array(SOURCE_WIDTH);
   const QY = new Int32Array(SOURCE_HEIGHT);
   const QX2 = new Int32Array(SOURCE_WIDTH);
@@ -17,6 +23,7 @@
   for (let i = 0; i < SINE_SIZE; i += 1) {
     SINE[i] = Math.round(32767 * Math.sin((2 * Math.PI * i) / SINE_SIZE));
   }
+  SINE[SINE_SIZE] = SINE[0];
 
   function clamp15(value) {
     if (value < 0) return 0;
@@ -34,6 +41,26 @@
     COLOR_B[phase] = clamp15(luma + (((b0 - luma) * 345) >> 8));
   }
 
+  function sinePhase(phase) {
+    const p = phase & 0xffff;
+    const i = p >> 6;
+    return SINE[i] + (((SINE[i + 1] - SINE[i]) * (p & 63)) >> 6);
+  }
+
+  function cosinePhase(phase) {
+    return sinePhase((phase + 16384) & 0xffff);
+  }
+
+  for (let phase = 0; phase < PHASE_SIZE; phase += 1) {
+    const r0 = (32768 + SINE[((phase + 16384) & 0xffff) >> 6]) >> 1;
+    const g0 = (32768 + sinePhase(phase + 21627 + 16384)) >> 1;
+    const b0 = (32768 + sinePhase(phase + 43909 + 16384)) >> 1;
+    const luma = (77 * r0 + 150 * g0 + 29 * b0) >> 8;
+    POLAR_COLOR_R[phase] = clamp15(luma + (((r0 - luma) * 160) >> 8));
+    POLAR_COLOR_G[phase] = clamp15(luma + (((g0 - luma) * 160) >> 8));
+    POLAR_COLOR_B[phase] = clamp15(luma + (((b0 - luma) * 160) >> 8));
+  }
+
   for (let x = 0; x < SOURCE_WIDTH; x += 1) {
     QX[x] = (x - 320) * 11;
     QX2[x] = QX[x] * QX[x];
@@ -41,6 +68,40 @@
   for (let y = 0; y < SOURCE_HEIGHT; y += 1) {
     QY[y] = (y - 240) * 11;
     QY2[y] = QY[y] * QY[y];
+  }
+  for (let y = 0; y < SOURCE_HEIGHT; y += 1) {
+    for (let x = 0; x < SOURCE_WIDTH; x += 1) {
+      let px = (x - 320) << 2;
+      let py = (240 - y) << 2;
+      let z = 0;
+      const neg = px < 0;
+      if (neg) {
+        px = -px;
+        py = -py;
+      }
+      for (let i = 0; i < CORDIC_ANGLE.length; i += 1) {
+        let nx = px;
+        let ny = py;
+        let nz = z;
+        if (py >= 0) {
+          nx = px + (py >> i);
+          ny = py - (px >> i);
+          nz = z + CORDIC_ANGLE[i];
+        } else {
+          nx = px - (py >> i);
+          ny = py + (px >> i);
+          nz = z - CORDIC_ANGLE[i];
+        }
+        px = nx;
+        py = ny;
+        z = nz;
+      }
+      if (px < 0) px = -px;
+      if (neg) z += 32768;
+      const at = y * SOURCE_WIDTH + x;
+      POLAR_ANGLE[at] = z & 0xffff;
+      POLAR_RADIUS[at] = px;
+    }
   }
 
   const presets = [
@@ -59,59 +120,73 @@
       },
     },
     {
-      name: "кварц",
-      family: 3,
+      name: "корона",
+      family: 5,
       config: {
-        motion: 204,
-        symmetry: 153,
-        deformation: 153,
-        palette: 153,
-        bass: 77,
-        high: 77,
-        attack: 128,
-        hue: 0,
+        mode: "corona",
+        petals: 9,
+        amplitude: 300,
+        ringShift: 7,
+        flowShift: 8,
+        spinShift: 5,
+        threshold: 32000,
+        gainShift: 1,
+        base: 160,
+        palette: 60,
+        hueDepth: 18,
+        hueRadial: 3,
       },
     },
     {
-      name: "сахар",
-      family: 3,
+      name: "цветок",
+      family: 5,
       config: {
-        motion: 128,
-        symmetry: 121,
-        deformation: 26,
-        palette: 102,
-        bass: 77,
-        high: 77,
-        attack: 128,
-        hue: 0,
+        mode: "corona",
+        petals: 6,
+        amplitude: 520,
+        ringShift: 6,
+        flowShift: 8,
+        spinShift: 5,
+        threshold: 30000,
+        gainShift: 1,
+        base: 120,
+        palette: 64,
+        hueDepth: 14,
+        hueRadial: 0,
       },
     },
     {
-      name: "ртуть",
-      family: 3,
+      name: "веер",
+      family: 5,
       config: {
-        motion: 26,
-        symmetry: 204,
-        deformation: 179,
-        palette: 217,
-        bass: 77,
-        high: 77,
-        attack: 128,
-        hue: 0,
+        mode: "pinwheel",
+        petals: 24,
+        spiralShift: 0,
+        spinShift: 8,
+        threshold: 31900,
+        gainShift: 2,
+        base: 80,
+        palette: 220,
+        hueDepth: 18,
+        hueRadial: 2,
+        hole: 800,
       },
     },
     {
-      name: "зола",
-      family: 3,
+      name: "спираль",
+      family: 5,
       config: {
-        motion: 242,
-        symmetry: 172,
-        deformation: 51,
-        palette: 242,
-        bass: 77,
-        high: 77,
-        attack: 128,
-        hue: 0,
+        mode: "pinwheel",
+        petals: 16,
+        spiralShift: 4,
+        spinShift: 8,
+        threshold: 31700,
+        gainShift: 2,
+        base: 80,
+        palette: 140,
+        hueDepth: 18,
+        hueRadial: 2,
+        hole: 650,
       },
     },
     {
@@ -289,11 +364,97 @@
     }
   }
 
+  function renderPolar(target, width, height, frame, c) {
+    const sx = SOURCE_WIDTH / width;
+    const sy = SOURCE_HEIGHT / height;
+    const sampleX = new Int32Array(width);
+    const sampleY = new Int32Array(height);
+    for (let col = 0; col < width; col += 1) {
+      sampleX[col] = Math.floor((col + 0.5) * sx);
+    }
+    for (let row = 0; row < height; row += 1) {
+      sampleY[row] = Math.floor((row + 0.5) * sy);
+    }
+
+    const pixels = new Uint32Array(target.buffer, target.byteOffset, width * height);
+    const frameLow = frame & 0xffff;
+    const drift = Math.floor(frame / 16) + Math.floor(frame / 4096);
+    let out = 0;
+    for (let row = 0; row < height; row += 1) {
+      const y = sampleY[row];
+      const darkRow = y < 12 || y >= SOURCE_HEIGHT - 12;
+      for (let col = 0; col < width; col += 1) {
+        const x = sampleX[col];
+        if (darkRow || x < 12 || x >= SOURCE_WIDTH - 12) {
+          pixels[out] = 0xff000000;
+          out += 1;
+          continue;
+        }
+        if (x < 15 || x >= SOURCE_WIDTH - 15 || y < 15 || y >= SOURCE_HEIGHT - 15) {
+          pixels[out] = 0xff000000 | (96 << 16) | (154 << 8) | 184;
+          out += 1;
+          continue;
+        }
+
+        const at = y * SOURCE_WIDTH + x;
+        const angle = POLAR_ANGLE[at];
+        const radius = POLAR_RADIUS[at];
+        let phase;
+        let petal;
+        let warped;
+        let v;
+        let hue;
+        if (c.mode === "pinwheel") {
+          phase =
+            (angle * c.petals +
+              (radius << c.spiralShift) +
+              (frameLow << c.spinShift) +
+              drift) &
+            0xffff;
+          petal = cosinePhase(phase);
+          v = (petal + 32768 - c.threshold) << c.gainShift;
+          if (v < 0) v = 0;
+          v += c.base;
+          if (radius < c.hole) v = 0;
+          hue = (36045 + ((petal * 29491) >> c.hueDepth) + c.palette * 257) & 0xffff;
+          if (c.hueRadial) {
+            hue = (36045 + (radius << c.hueRadial) + c.palette * 257) & 0xffff;
+          }
+        } else {
+          phase =
+            (angle * c.petals + (frameLow << c.spinShift) + drift) & 0xffff;
+          petal = cosinePhase(phase);
+          warped = radius + ((petal * c.amplitude) >> 15);
+          phase =
+            ((warped << c.ringShift) -
+              (frameLow << c.flowShift) -
+              drift) &
+            0xffff;
+          v = (cosinePhase(phase) + 32768 - c.threshold) << c.gainShift;
+          if (v < 0) v = 0;
+          v += c.base;
+          hue = (36045 + ((petal * 29491) >> c.hueDepth) + c.palette * 257) & 0xffff;
+          if (c.hueRadial) {
+            hue = (36045 + (warped << c.hueRadial) + c.palette * 257) & 0xffff;
+          }
+        }
+        if (v > 32767) v = 32767;
+        const r = (POLAR_COLOR_R[hue] * v) >> 22;
+        const g = (POLAR_COLOR_G[hue] * v) >> 22;
+        const b = (POLAR_COLOR_B[hue] * v) >> 22;
+        pixels[out] = 0xff000000 | (b << 16) | (g << 8) | r;
+        out += 1;
+      }
+    }
+  }
+
   function renderFrame(target, width, height, index, feat, frame) {
     const preset = presets[index];
     if (!preset || !target || width < 1 || height < 1) return false;
     if (preset.family === 1) {
       renderInk(target, width, height, feat, frame, preset.config);
+    } else if (preset.family === 5) {
+      renderPolar(target, width, height, frame, preset.config);
     } else {
       renderCymatics(
         target,

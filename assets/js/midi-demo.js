@@ -23,7 +23,7 @@
   const FEATURE_FLOOR = -80;
   const FEATURE_TOP = -25;
   const PRESENT_STEP = 6;
-  const LOOK_BEAM_HUE = [26, 304, 24, 214, 180, 30];
+  const LOOK_BEAM_HUE = [26, 38, 310, 176, 268, 30];
   const state = { motion: 0 };
   let visualLook = 0;
   let shownReady = false;

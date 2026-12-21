@@ -11,7 +11,7 @@
 - `assets/css/midi-demo.css` — стили страницы MIDI-демо.
 - `assets/js/demo.js` — интерактивное поле на Canvas. Это модель, а не запись с устройства.
 - `assets/js/midi-demo.js` — Web MIDI, четыре синтезатора, секвенсор, RTL-экраны и лучи.
-- `assets/js/rtl-looks.js` — CPU-порт шести RTL-экранов из `internal/lookcore`; без WebGL и WebGPU.
+- `assets/js/rtl-looks.js` — CPU-порт шести RTL-экранов: «Шёлк» и «Водоворот» из `internal/lookcore`, четыре полярных экрана из `tools/ritmpreview`; без WebGL и WebGPU.
 - `assets/js/midi-demo-data.js` — 26 пресетов и 8 сцен из `build/presets.json` и `build/scenes.json`.
 - `assets/js/site.js` — меню, постепенное появление блоков.
 - `assets/fonts/` — Unbounded, Onest и JetBrains Mono с лицензиями OFL.
