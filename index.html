@@ -26,6 +26,7 @@
   <link rel="preload" href="/assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/art.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/demo.js" defer></script>
@@ -125,6 +126,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
         <a class="nav-link" href="/#how">Принцип</a>
         <a class="nav-link" href="/#scenes">Сцены</a>
+        <a class="nav-link" href="/art/">Графика</a>
         <a class="nav-link" href="/#status">Статус</a>
         <a class="nav-link" href="/#contact">Связаться</a>
         <a class="nav-link" href="/demo/">MIDI-демо</a>
@@ -186,6 +188,23 @@
           </div>
           <figcaption class="field-caption">Это модель поля, а не запись с устройства. Звук не воспроизводится; волны считает Canvas.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section class="section orbit-feature" id="art" aria-labelledby="orbit-title">
+      <div class="container">
+        <div class="orbit-heading reveal">
+          <p class="kicker">Лист 01 / Графика</p>
+          <div class="section-head-copy">
+            <h2 id="orbit-title">Девятнадцать орбит.</h2>
+            <p class="lead">Цветные траектории на чёрном. Девятнадцать разных движений, собранных fixed-point расчётом в один лист.</p>
+            <a class="btn" href="/art/">Открыть работу <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <a class="orbit-image reveal" href="/art/" aria-label="Открыть графический лист «Девятнадцать орбит»">
+          <img src="/assets/img/art/orbits-01.png" width="1636" height="750" loading="lazy" decoding="async" alt="Девятнадцать абстрактных орбит на чёрном: оранжевые, жёлтые, синие, розовые, фиолетовые и зелёные ленты.">
+        </a>
+        <p class="orbit-caption reveal"><span>Графика прототипа · fixed-point Q24</span><span>Не кадр с платы</span></p>
       </div>
     </section>
 
@@ -567,6 +586,7 @@
       <nav class="footer-nav" aria-label="Навигация в подвале">
         <a href="/spec/">Спецификация</a>
         <a href="/demo/">MIDI-демо</a>
+        <a href="/art/">Графика</a>
         <a href="/#status">Статус</a>
         <a href="/#contact">Связаться</a>
         <a href="https://alterfo.ru/about" target="_blank" rel="noopener noreferrer">Автор проекта</a>

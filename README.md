@@ -7,7 +7,9 @@
 - `index.html` — главная: принцип, сцены, роли, железо, статус, вопросы.
 - `spec/index.html` — техническая карта: целевой сценарий, параметры, границы MVP и проверенные числа.
 - `demo/index.html` — браузерная MIDI-демка: четыре дорожки, сцены, секвенсор, виртуальные клавиши и шесть RTL-экранов.
+- `art/index.html` — графический лист «Девятнадцать орбит»: 19 fixed-point траекторий, не RTL-кадр.
 - `assets/css/site.css` — дизайн-система и адаптивная вёрстка.
+- `assets/css/art.css` — оформление листа и анонса на главной.
 - `assets/css/midi-demo.css` — стили страницы MIDI-демо.
 - `assets/js/demo.js` — интерактивное поле на Canvas. Это модель, а не запись с устройства.
 - `assets/js/midi-demo.js` — Web MIDI, четыре синтезатора, секвенсор, RTL-экраны и лучи.
@@ -15,6 +17,7 @@
 - `assets/js/midi-demo-data.js` — 26 пресетов и 8 сцен из `build/presets.json` и `build/scenes.json`.
 - `assets/js/site.js` — меню, постепенное появление блоков.
 - `assets/fonts/` — Unbounded, Onest и JetBrains Mono с лицензиями OFL.
+- `assets/img/art/orbits-01.png` — исходный лист 1636 × 750.
 - `tools/og.html` — исходник картинки для Open Graph.
 - `CNAME` — кастомный домен `lumen.alterfo.ru`.
 
