@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <radialGradient id="room" cx="50%" cy="44%" r="60%">
+      <stop offset="0" stop-color="#17252b"/>
+      <stop offset="0.48" stop-color="#0b1218"/>
+      <stop offset="1" stop-color="#040609"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172022"/>
+      <stop offset="1" stop-color="#06090c"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#090d12"/>
+      <stop offset="0.5" stop-color="#222d31"/>
+      <stop offset="1" stop-color="#080b10"/>
+    </linearGradient>
+    <radialGradient id="softLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8fd7cb" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8fd7cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="screenFog" cx="50%" cy="62%" r="62%">
+      <stop offset="0" stop-color="#467d7e" stop-opacity="0.45"/>
+      <stop offset="0.52" stop-color="#17383e" stop-opacity="0.68"/>
+      <stop offset="1" stop-color="#060f13" stop-opacity="0.98"/>
+    </radialGradient>
+    <linearGradient id="rayFade" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffe4b4" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#f5ac6d" stop-opacity="0.62"/>
+      <stop offset="0.62" stop-color="#99dace" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#66a7aa" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="rayCool" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#e7d4a1" stop-opacity="0.82"/>
+      <stop offset="0.46" stop-color="#72c7bf" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#477b87" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="blur22" x="-60%" y="-80%" width="220%" height="260%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="blur9" x="-40%" y="-50%" width="180%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="blur3" x="-20%" y="-30%" width="140%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <clipPath id="screenClip">
+      <rect x="760" y="352" width="400" height="225"/>
+    </clipPath>
+    <clipPath id="fieldClip">
+      <path d="M 510 515 V 370 C 510 222 690 160 960 160 C 1230 160 1410 222 1410 370 V 515 Z"/>
+    </clipPath>
+    <g id="person">
+      <circle cx="0" cy="-156" r="22"/>
+      <path d="M -28 -126 C -46 -109 -49 -78 -45 -45 L -34 25 L -32 96 L -10 96 L -5 20 L 4 20 L 9 96 L 31 96 L 32 26 L 43 -47 C 46 -80 42 -108 27 -126 C 12 -139 -12 -139 -28 -126 Z"/>
+    </g>
+  </defs>
+
+  <rect width="1920" height="1080" fill="#040609"/>
+  <rect width="1920" height="1080" fill="url(#room)"/>
+
+  <g fill="none" stroke="#4b595b" stroke-linecap="round">
+    <path d="M 132 890 L 132 525 C 132 254 449 82 960 82 C 1471 82 1788 254 1788 525 L 1788 890" stroke-width="9" opacity="0.42"/>
+    <path d="M 230 890 L 230 535 C 230 306 500 157 960 157 C 1420 157 1690 306 1690 535 L 1690 890" stroke-width="5" opacity="0.18"/>
+    <path d="M 335 890 L 335 548 C 335 360 560 235 960 235 C 1360 235 1585 360 1585 548 L 1585 890" stroke-width="4" opacity="0.14"/>
+  </g>
+
+  <path d="M 0 890 L 1920 890 L 1920 1080 L 0 1080 Z" fill="url(#floor)"/>
+  <path d="M 132 890 L 600 690 L 1320 690 L 1788 890 Z" fill="#10191d" opacity="0.65"/>
+  <g stroke="#8a7865" stroke-width="1.5" opacity="0.15">
+    <path d="M 0 1000 L 720 690"/><path d="M 1920 1000 L 1200 690"/>
+    <path d="M 280 1080 L 800 690"/><path d="M 1640 1080 L 1120 690"/>
+  </g>
+
+  <g>
+    <rect x="64" y="455" width="55" height="470" fill="url(#pillar)"/>
+    <rect x="50" y="438" width="83" height="22" rx="5" fill="#1c282d"/>
+    <rect x="45" y="894" width="93" height="20" rx="4" fill="#161f23"/>
+    <rect x="1814" y="455" width="55" height="470" fill="url(#pillar)"/>
+    <rect x="1807" y="438" width="83" height="22" rx="5" fill="#1c282d"/>
+    <rect x="1802" y="894" width="93" height="20" rx="4" fill="#161f23"/>
+    <rect x="268" y="480" width="34" height="445" fill="url(#pillar)" opacity="0.9"/>
+    <rect x="254" y="462" width="62" height="18" rx="4" fill="#1a272c" opacity="0.9"/>
+    <rect x="1618" y="480" width="34" height="445" fill="url(#pillar)" opacity="0.9"/>
+    <rect x="1604" y="462" width="62" height="18" rx="4" fill="#1a272c" opacity="0.9"/>
+  </g>
+
+  <!-- One installation station: one projector, one MIDI keyboard. -->
+  <ellipse cx="960" cy="866" rx="330" ry="38" fill="url(#softLight)" filter="url(#blur22)"/>
+  <ellipse cx="960" cy="612" rx="270" ry="78" fill="url(#softLight)" opacity="0.55" filter="url(#blur22)"/>
+
+  <g>
+    <rect x="723" y="627" width="18" height="237" rx="4" fill="#19262a"/>
+    <rect x="1179" y="627" width="18" height="237" rx="4" fill="#19262a"/>
+    <rect x="723" y="850" width="474" height="14" rx="4" fill="#111a1d"/>
+    <rect x="710" y="610" width="500" height="18" rx="5" fill="#2a3a3d"/>
+    <rect x="710" y="610" width="500" height="4" rx="2" fill="#6a8585" opacity="0.45"/>
+  </g>
+
+  <path d="M 966 551 L 520 475 L 530 225 L 1400 225 L 1410 475 Z"
+        fill="#bfe7dc" opacity="0.025"/>
+  <g clip-path="url(#fieldClip)">
+    <rect x="510" y="160" width="900" height="355" fill="#071419"/>
+    <g transform="translate(510 160) scale(2.25 1.58) translate(-760 -352)">
+      <rect x="760" y="352" width="400" height="225" fill="url(#screenFog)"/>
+      <g filter="url(#blur9)" opacity="0.8">
+        <path d="M 952 564 L 781 356" fill="none" stroke="url(#rayFade)" stroke-width="7"/>
+        <path d="M 948 564 L 865 356" fill="none" stroke="url(#rayCool)" stroke-width="5"/>
+        <path d="M 958 564 L 1038 356" fill="none" stroke="url(#rayFade)" stroke-width="9"/>
+        <path d="M 963 564 L 1125 362" fill="none" stroke="url(#rayCool)" stroke-width="4"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M 952 564 L 781 356" stroke="url(#rayFade)" stroke-width="2.2"/>
+        <path d="M 948 564 L 865 356" stroke="url(#rayCool)" stroke-width="1.7"/>
+        <path d="M 958 564 L 1038 356" stroke="url(#rayFade)" stroke-width="3.2"/>
+        <path d="M 963 564 L 1125 362" stroke="url(#rayCool)" stroke-width="1.4"/>
+        <path d="M 946 560 L 814 356" stroke="#e9bd80" stroke-opacity="0.19" stroke-width="5"/>
+        <path d="M 956 561 L 973 356" stroke="#88cec5" stroke-opacity="0.19" stroke-width="7"/>
+        <path d="M 961 562 L 1083 356" stroke="#e7b378" stroke-opacity="0.16" stroke-width="4"/>
+      </g>
+      <circle cx="955" cy="560" r="5" fill="#ffe0aa"/>
+      <circle cx="955" cy="560" r="18" fill="#f2b978" opacity="0.48" filter="url(#blur9)"/>
+    </g>
+  </g>
+  <path d="M 510 515 V 370 C 510 222 690 160 960 160 C 1230 160 1410 222 1410 370 V 515"
+        fill="none" stroke="#8fd7cb" stroke-width="2" opacity="0.42"/>
+
+  <g>
+    <ellipse cx="960" cy="596" rx="91" ry="6" fill="#020406" opacity="0.55"/>
+    <rect x="870" y="517" width="180" height="66" rx="9" fill="#1a272b" stroke="#53676a" stroke-width="1.5"/>
+    <g fill="#0d171a">
+      <rect x="890" y="530" width="8" height="37" rx="2"/><rect x="903" y="530" width="8" height="37" rx="2"/>
+      <rect x="916" y="530" width="8" height="37" rx="2"/><rect x="929" y="530" width="8" height="37" rx="2"/>
+    </g>
+    <circle cx="981" cy="549" r="19" fill="#0e1c20" stroke="#6f8d8b" stroke-width="2"/>
+    <circle cx="981" cy="549" r="12" fill="#76c9bf" opacity="0.3"/>
+    <circle cx="978" cy="546" r="4" fill="#d8f1e7" opacity="0.7"/>
+    <rect x="1018" y="532" width="14" height="4" rx="2" fill="#8ed0c4" opacity="0.65"/>
+    <text x="960" y="575" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="8" fill="#7e9995">XGIMI RS Pro 3</text>
+  </g>
+
+  <g transform="translate(770 633) skewX(-5)">
+    <rect x="0" y="0" width="420" height="76" rx="8" fill="#1a272b" stroke="#53676a" stroke-width="1.5"/>
+    <g fill="#9bacab">
+      <rect x="16" y="9" width="19" height="15" rx="2"/><rect x="40" y="9" width="19" height="15" rx="2"/>
+      <rect x="64" y="9" width="19" height="15" rx="2"/><rect x="88" y="9" width="19" height="15" rx="2"/>
+      <rect x="16" y="28" width="19" height="12" rx="2"/><rect x="40" y="28" width="19" height="12" rx="2"/>
+      <rect x="64" y="28" width="19" height="12" rx="2"/><rect x="88" y="28" width="19" height="12" rx="2"/>
+      <circle cx="347" cy="16" r="6"/><circle cx="375" cy="16" r="6"/>
+      <circle cx="347" cy="34" r="6"/><circle cx="375" cy="34" r="6"/>
+    </g>
+    <g>
+      <rect x="133" y="28" width="26" height="42" fill="#e7e5d8"/><rect x="159" y="28" width="26" height="42" fill="#e7e5d8"/>
+      <rect x="185" y="28" width="26" height="42" fill="#e7e5d8"/><rect x="211" y="28" width="26" height="42" fill="#e7e5d8"/>
+      <rect x="237" y="28" width="26" height="42" fill="#e7e5d8"/><rect x="263" y="28" width="26" height="42" fill="#e7e5d8"/>
+      <rect x="289" y="28" width="26" height="42" fill="#e7e5d8"/><rect x="315" y="28" width="26" height="42" fill="#e7e5d8"/>
+      <rect x="341" y="28" width="26" height="42" fill="#e7e5d8"/><rect x="367" y="28" width="26" height="42" fill="#e7e5d8"/>
+      <rect x="393" y="28" width="18" height="42" fill="#e7e5d8"/>
+      <g fill="#0b1215">
+        <rect x="148" y="28" width="15" height="23"/><rect x="174" y="28" width="15" height="23"/>
+        <rect x="226" y="28" width="15" height="23"/><rect x="252" y="28" width="15" height="23"/>
+        <rect x="278" y="28" width="15" height="23"/><rect x="330" y="28" width="15" height="23"/>
+        <rect x="356" y="28" width="15" height="23"/><rect x="382" y="28" width="15" height="23"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- One collective microphone on a floor stand beside the table. -->
+  <g>
+    <ellipse cx="642" cy="858" rx="46" ry="8" fill="#020406" opacity="0.7"/>
+    <path d="M 642 855 L 654 612" fill="none" stroke="#42575a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 654 612 L 680 567" fill="none" stroke="#42575a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M 658 590 C 634 622 620 664 608 714" fill="none" stroke="#223135" stroke-width="2.5"/>
+    <g fill="none" stroke="#8fb8af" stroke-width="2.2" opacity="0.55" stroke-linecap="round">
+      <path d="M 647 513 Q 637 535 647 557"/>
+      <path d="M 632 500 Q 612 535 632 570"/>
+      <path d="M 616 487 Q 586 535 616 583"/>
+    </g>
+    <g transform="translate(677 520) rotate(22)">
+      <rect x="0" y="0" width="25" height="54" rx="12" fill="#26383b" stroke="#78918e" stroke-width="1.5"/>
+      <path d="M 5 12 L 20 12 M 5 19 L 20 19 M 5 26 L 20 26 M 5 33 L 20 33" stroke="#8ca29f" stroke-width="1.5" opacity="0.7"/>
+      <rect x="9" y="48" width="7" height="12" rx="2" fill="#182427"/>
+    </g>
+  </g>
+
+  <!-- A visitor stops at the station. -->
+  <ellipse cx="512" cy="1044" rx="94" ry="14" fill="#020406" opacity="0.7"/>
+  <use href="#person" transform="translate(518 1042) scale(1.06)" fill="#020406"/>
+  <use href="#person" transform="translate(518 1042) scale(1.075)" fill="none" stroke="#8dc2b6" stroke-width="2" opacity="0.15" filter="url(#blur3)"/>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f2eadf">
+    <text x="86" y="82" font-size="41" font-weight="700" letter-spacing="3">ПОСЛЕ ТЕБЯ</text>
+    <text x="89" y="111" font-size="19" letter-spacing="4" fill="#b9c0bc">AFTERIMAGE</text>
+    <text x="1835" y="79" text-anchor="end" font-size="22" letter-spacing="2">НУР 27 · ПРОЕКТОР НА СВОД</text>
+    <text x="1835" y="108" text-anchor="end" font-size="18" fill="#b9c0bc">подземная галерея · арочный коридор</text>
+
+    <g font-size="20" fill="#d6d1c2">
+      <path d="M 1055 544 L 1200 510" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+      <text x="1210" y="506">1 · проектор</text>
+      <path d="M 1160 678 L 1220 690" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+      <text x="1230" y="696">2 · MIDI-клавиатура</text>
+      <text x="1230" y="736" font-size="18" fill="#9eb6b0">звук и световая графика — Lumen</text>
+      <path d="M 573 514 L 648 548" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+      <text x="565" y="505" text-anchor="end">3 · микрофон</text>
+    </g>
+
+    <text x="86" y="1040" font-size="18" fill="#aab2ae">Схематичный концепт, не чертёж. Один проектор на свод, одна MIDI-клавиатура и один микрофон.</text>
+    <text x="1835" y="1040" text-anchor="end" font-size="17" fill="#84908e">хлопок → нота → луч · четыре дорожки лупера</text>
+  </g>
+</svg>

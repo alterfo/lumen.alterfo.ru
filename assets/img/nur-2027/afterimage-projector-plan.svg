@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8fb8af"/>
+    </marker>
+  </defs>
+  <rect width="1920" height="1080" fill="#071013"/>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" fill="#f2eadf">
+    <text x="86" y="73" font-size="40" font-weight="700" letter-spacing="3">ПОСЛЕ ТЕБЯ</text>
+    <text x="89" y="104" font-size="18" letter-spacing="3" fill="#b9c0bc">ПРОЕКТОР · ВИД СВЕРХУ</text>
+    <text x="1835" y="73" text-anchor="end" font-size="22" letter-spacing="2">НУР 27 · ВИЗУАЛИЗАЦИЯ 05</text>
+    <text x="1835" y="104" text-anchor="end" font-size="18" fill="#b9c0bc">черновик · не обмер</text>
+  </g>
+
+  <rect x="404" y="300" width="1112" height="700" fill="#0b1619" stroke="#2d4448" stroke-width="2" stroke-dasharray="10 10"/>
+  <text x="420" y="329" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#7e9692">условный фрагмент коридора · ширина модели 11,12 м</text>
+
+  <line x1="404" y1="255" x2="1516" y2="255" stroke="#8fb8af" stroke-width="1.5"/>
+  <line x1="404" y1="246" x2="404" y2="264" stroke="#8fb8af" stroke-width="1.5"/>
+  <line x1="1516" y1="246" x2="1516" y2="264" stroke="#8fb8af" stroke-width="1.5"/>
+  <text x="960" y="241" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#b9d3cd">11,12 м — ширина модели</text>
+
+  <path d="M 794 522 V 462 C 794 376 850 340 960 340 C 1070 340 1126 376 1126 462 V 522 Z"
+        fill="#1a3a38" fill-opacity="0.32" stroke="#73b3a8" stroke-width="1.6" stroke-dasharray="8 8"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle">
+    <text x="960" y="399" font-size="19" fill="#b9d3cd">поле на своде</text>
+    <text x="960" y="424" font-size="16" fill="#93aaa5">3,32 × 1,87 м при 150″</text>
+    <text x="960" y="447" font-size="14" fill="#7f9994">условный контур сверху</text>
+  </g>
+
+  <rect x="760" y="500" width="400" height="400" rx="4" fill="#0e2326" stroke="#6d9e95" stroke-width="2" stroke-dasharray="4 5"/>
+  <text x="778" y="526" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" letter-spacing="1" fill="#b9d3cd">РАБОЧЕЕ ПЯТНО · 4,00 × 4,00 М</text>
+
+  <rect x="885" y="612" width="150" height="60" rx="4" fill="#13292d" stroke="#506f6d" stroke-width="1.5"/>
+
+  <rect x="946" y="570" width="28" height="24" rx="3" fill="#1c2d30" stroke="#8fc7bc" stroke-width="1.5"/>
+  <path d="M 960 594 L 960 605" fill="none" stroke="#8fc7bc" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="924" y="628" width="72" height="22" rx="3" fill="#0e1c20" stroke="#9ab3ad" stroke-width="1.5"/>
+  <g fill="#c8d9d3">
+    <rect x="931" y="635" width="7" height="11" rx="1"/><rect x="941" y="635" width="7" height="11" rx="1"/>
+    <rect x="951" y="635" width="7" height="11" rx="1"/><rect x="961" y="635" width="7" height="11" rx="1"/>
+    <rect x="971" y="635" width="7" height="11" rx="1"/><rect x="981" y="635" width="7" height="11" rx="1"/>
+  </g>
+
+  <g>
+    <circle cx="800" cy="624" r="19" fill="#101f22" stroke="#8fb8af" stroke-width="2"/>
+    <path d="M 800 624 L 839 599" fill="none" stroke="#8fb8af" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="833" y="586" width="13" height="23" rx="6" transform="rotate(31 839 599)" fill="#b6d5cc" stroke="#6d9e95" stroke-width="1.5"/>
+    <path d="M 819 611 Q 829 621 819 636 M 832 602 Q 846 622 832 645" fill="none" stroke="#8fb8af" stroke-width="1.5" opacity="0.55"/>
+  </g>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="16" fill="#d6d1c2">
+    <path d="M 958 577 L 1050 557" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+    <text x="1059" y="554">1 · проектор</text>
+    <text x="1059" y="576" font-size="14" fill="#93aaa5">смотрит вверх на свод</text>
+    <path d="M 975 640 L 1108 685" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+    <text x="1117" y="682">2 · MIDI-клавиатура</text>
+    <text x="1117" y="706" font-size="14" fill="#93aaa5">стол 1,50 × 0,60 м</text>
+    <path d="M 789 610 L 700 566" fill="none" stroke="#8eaaa6" stroke-width="1"/>
+    <text x="691" y="561" text-anchor="end">3 · микрофон</text>
+    <text x="691" y="585" text-anchor="end" font-size="14" fill="#93aaa5">на стойке</text>
+  </g>
+
+  <ellipse cx="960" cy="780" rx="158" ry="79" fill="#12312f" opacity="0.42" stroke="#41736b" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <g font-family="Helvetica Neue, Arial, sans-serif" text-anchor="middle" fill="#b9d3cd">
+    <text x="960" y="764" font-size="18">зона общего звука</text>
+    <text x="960" y="789" font-size="15" fill="#93aaa5">40+ · проверить на площадке</text>
+    <text x="960" y="812" font-size="14" fill="#7f9994">не вместимость</text>
+  </g>
+
+  <g font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#9eb6b0" text-anchor="middle">
+    <text x="582" y="690">свободная полоса</text>
+    <text x="582" y="718">≈3,56 м</text>
+    <text x="1358" y="690">свободная полоса</text>
+    <text x="1358" y="718">≈3,56 м</text>
+  </g>
+
+  <path d="M 470 972 L 470 354" fill="none" stroke="#8fb8af" stroke-width="2" opacity="0.45" marker-end="url(#arrow)"/>
+  <path d="M 1470 972 L 1470 354" fill="none" stroke="#8fb8af" stroke-width="2" opacity="0.45" marker-end="url(#arrow)"/>
+  <text x="484" y="372" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#84908e">проход</text>
+  <text x="1484" y="372" font-family="Helvetica Neue, Arial, sans-serif" font-size="15" fill="#84908e">проход</text>
+
+  <path d="M 1032 645 C 1130 690 1260 800 1494 780" fill="none" stroke="#ad8750" stroke-width="1.6" stroke-dasharray="6 7" opacity="0.8"/>
+  <text x="1265" y="823" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" fill="#ad8750">кабель к питанию · трассу уточнить</text>
+
+  <text x="86" y="1052" font-family="Helvetica Neue, Arial, sans-serif" font-size="18" fill="#aab2ae">Схема компоновки, не обмер. Рабочее пятно, проход, кабели и зону 40+ проверить на площадке.</text>
+  <text x="1835" y="1052" text-anchor="end" font-family="Helvetica Neue, Arial, sans-serif" font-size="17" fill="#84908e">D, угол и высоты — на схеме 04 · монитора и экрана нет</text>
+</svg>
